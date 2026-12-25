@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CrowAI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="CrowAI, une petite IA créée de zéro. Elle apprend encore : elle peut se tromper.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D1620">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CrowAI">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://fr.wikipedia.org https://fr.wiktionary.org https://en.wiktionary.org https://api.firecrawl.dev https://docs.google.com; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="ouvrirMenu" class="rond" aria-label="Mes discussions" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <span class="lune petite"><img src="logo.png" alt=""></span>
+  <div class="nom"><h1>CrowAI</h1><p id="etat" role="status">Je me réveille…</p></div>
+  <button id="partage" hidden></button>
+</header>
+<main id="fil">
+  <section id="accueil">
+    <div class="halo"><span class="lune"><img src="logo.png" alt=""></span></div>
+    <h2 id="salut">Bonjour, on parle de quoi ?</h2>
+    <p class="doux">Choisis une idée, ou écris la tienne en bas.</p>
+    <div id="idees"></div>
+    <p id="installer" class="doux" hidden></p>
+  </section>
+  <div id="messages" aria-live="polite"></div>
+</main>
+<footer>
+  <p id="erreur" role="alert" hidden></p>
+  <form id="envoi">
+    <textarea id="saisie" rows="1" maxlength="2000" placeholder="Demande-moi quelque chose…" aria-label="Ton message" enterkeyhint="send"></textarea>
+    <button id="envoyer" class="rond plein" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    <button id="arreter" type="button" class="rond plein" aria-label="Arrêter" hidden><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg></button>
+  </form>
+  <p class="doux mini">CrowAI apprend encore : il peut se tromper.</p>
+</footer>
+<div id="voile" hidden></div>
+<nav id="menu" aria-label="Mes discussions" inert>
+  <button id="nouveau"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle discussion</button>
+  <ul id="liste"></ul>
+  <p class="doux mini">Tes discussions restent sur ce téléphone, sauf ce que tu acceptes de partager. Quand je ne sais pas, je cherche sur Internet : ta question part vers Wikipédia ou Firecrawl.</p>
+  <p id="numero" class="doux mini" hidden></p>
+</nav>
+<dialog id="accord" aria-labelledby="accordTitre">
+  <h2 id="accordTitre">Partager tes questions ?</h2>
+  <p>Veux-tu partager tes questions et mes réponses avec le créateur de CrowAI, pour m'aider à progresser ?</p>
+  <ul>
+    <li><b>Si tu dis oui</b>, chaque question et sa réponse partent dans un tableau Google privé. Le créateur de CrowAI peut les lire, et une IA (Claude) l'aide à les corriger.</li>
+    <li>Ton nom n'est pas demandé. Les e-mails et numéros de téléphone sont masqués, et ce que tu me demandes de retenir sur toi ne part pas. Évite quand même d'écrire des choses privées.</li>
+    <li>Que tu dises oui ou non, quand je ne sais pas, je cherche sur Internet : ta question part alors vers Wikipédia ou Firecrawl, un service de recherche.</li>
+    <li>Tu peux arrêter quand tu veux avec le bouton en haut.</li>
+    <li>Si tu as moins de 15 ans, demande d'abord à tes parents.</li>
+  </ul>
+  <p><b>Si tu dis non</b>, rien n'est partagé et je marche pareil.</p>
+  <div class="choix"><button id="non">Non</button><button id="oui">Oui, partager</button></div>
+</dialog>
+<dialog id="confirmer" aria-labelledby="confirmerTexte">
+  <p id="confirmerTexte"></p>
+  <div class="choix"><button id="garder">Garder</button><button id="supprimer">Supprimer</button></div>
+</dialog>
+<script src="moteur.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
